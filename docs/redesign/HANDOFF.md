@@ -283,6 +283,11 @@ rather than "*Movement & Arts.*", which keeps the coral word at full size.
   `settings.instagram` (the handle) stays for the footer link and the organisation's `sameAs`.
 - `footer`: `contactEyebrow`, `contactHeading`, `contactText`, `newsletterHeading`, `newsletterText`,
   `partnersLine`.
+- Meta descriptions: `page.description` (as before), `event.seoDescription` (Sanity-owned, so the sync
+  leaves it; falls back to the summary, then a built line), `person.seoDescription` (falls back to the
+  short bio), and `settings.description` / `eventsDescription` / `sessionsDescription` for the site
+  default, /events and /sessions. Empty settings fields fall back to `DEFAULT_DESCRIPTIONS` in
+  `web/src/lib/text.ts`.
 
 ## Gotchas
 

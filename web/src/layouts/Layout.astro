@@ -6,6 +6,7 @@ import "../styles/tailwind.css";
 import { stegaClean } from "@sanity/client/stega";
 import SanityVisualEditing from "../components/SanityVisualEditing";
 import { siteData } from "../lib/data";
+import { DEFAULT_DESCRIPTIONS } from "../lib/text";
 import { SITE, ldJson, organizationNode, websiteNode, type Json } from "../lib/schema";
 
 interface Props {
@@ -28,7 +29,6 @@ const title = stegaClean(props.title);
 const fullTitleOverride = stegaClean(props.fullTitle);
 const ogImage = stegaClean(props.ogImage);
 const noindex = props.noindex ?? false;
-const description = stegaClean(props.description) || "Free community dance, art and movement sessions for families in West London. Explore movement, make art, and connect through creativity with Our Moving Stories.";
 // Canonical URLs have no trailing slash (src/middleware.ts redirects slash URLs to match).
 const canonicalUrl = new URL(Astro.url.pathname.replace(/(.)\/+$/, "$1"), SITE);
 const fullTitle =
@@ -39,6 +39,9 @@ const ogImageUrl = new URL(ogImage || "/img/og-default.jpg", SITE).href;
 
 // Settings, nav and footer: one query, started by the middleware before the page rendered.
 const site = await siteData(Astro.locals);
+// The page's own description, else Site Settings' default, else the built-in one.
+const description =
+  stegaClean(props.description)?.trim() || stegaClean(site.settings.description)?.trim() || DEFAULT_DESCRIPTIONS.site;
 const graph = { "@context": "https://schema.org", "@graph": [organizationNode(site.settings), websiteNode(), ...(props.schema ?? [])] };
 
 // Cloudflare Web Analytics (no cookies, so no consent banner). Set the site token from the dashboard in the

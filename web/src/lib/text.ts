@@ -80,6 +80,16 @@ export function stripStars(text = ""): string {
   return text.replace(/\*/g, "");
 }
 
+/**
+ * Meta descriptions used when Site Settings leaves the matching field empty. Pages and events have their own
+ * field in Studio; see the Layout, /events and /sessions pages.
+ */
+export const DEFAULT_DESCRIPTIONS = {
+  site: "Free community dance, art and movement sessions for families in West London. Explore movement, make art, and connect through creativity with Our Moving Stories.",
+  events: "Free weekly sessions for under-5s and their grown-ups, story time and seasonal family events in Southall and Acton. See dates and venues, and book free on Eventbrite.",
+  sessions: "Dates, times and venues for every free Our Moving Stories session in Southall and Acton. Filter by event, venue or date, then book free on Eventbrite.",
+};
+
 /** Shortens text to at most `max` characters at a word boundary (for meta descriptions, so no stega). */
 export function clip(text = "", max = 155): string {
   const t = stegaClean(text).replace(/\s+/g, " ").trim();

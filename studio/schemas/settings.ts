@@ -4,6 +4,15 @@ export const settingsType = defineType({
   name: "settings",
   title: "Site Settings",
   type: "document",
+  fieldsets: [
+    {
+      name: "seo",
+      title: "Meta descriptions",
+      description:
+        "The short text search engines and link previews show under the page title (about 120–155 characters). Each page has its own field; these cover the rest. Leave one empty to keep the site's built-in text.",
+      options: { collapsible: true },
+    },
+  ],
   fields: [
     defineField({
       name: "title",
@@ -53,6 +62,36 @@ export const settingsType = defineType({
       type: "string",
       title: "Google Analytics ID",
       description: "Measurement ID for Google Analytics (e.g. G-XXXXXXXXXX).",
+    }),
+
+    defineField({
+      name: "description",
+      type: "text",
+      rows: 3,
+      title: "Default",
+      fieldset: "seo",
+      description: "Used by any page that has no description of its own.",
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
+    }),
+
+    defineField({
+      name: "eventsDescription",
+      type: "text",
+      rows: 3,
+      title: "Events page (/events)",
+      fieldset: "seo",
+      description: "The events listing.",
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
+    }),
+
+    defineField({
+      name: "sessionsDescription",
+      type: "text",
+      rows: 3,
+      title: "Sessions page (/sessions)",
+      fieldset: "seo",
+      description: "The session timetable.",
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
     }),
   ],
 });

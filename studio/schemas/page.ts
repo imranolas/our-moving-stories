@@ -38,8 +38,9 @@ export const pageType = defineType({
       type: "text",
       title: "Meta Description",
       description:
-        "Short description for search engines and social sharing (recommended 120-160 characters).",
+        "The text search engines and link previews show under the title (about 120–155 characters). Leave empty to use the default in Site Settings.",
       rows: 3,
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
     }),
 
     defineField({
