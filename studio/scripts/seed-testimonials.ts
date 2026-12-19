@@ -8,8 +8,8 @@
  * Safe to run twice: the testimonials have fixed IDs and are only created when missing, and the homepage
  * section is only added when the homepage has none. The /testimonials page itself is left as it is.
  *
- * Sources: the two quotes on the /testimonials page, a thank-you message from Bero (a grandparent; the
- * granddaughter's name is left out on purpose), and the Creativity & Connection feedback form
+ * Sources: the two quotes on the /testimonials page, a thank-you message from a grandparent (anonymous,
+ * like the rest), and the Creativity & Connection feedback form
  * (Google Form, Jun–Dec 2026; anonymous, so no names). Many parents write in English as a second
  * language, so the grammar is lightly edited for reading; the meaning, the claims and the tone are
  * theirs. Form answers are matched to events by date: June to Creativity & Connection, late November to
@@ -44,10 +44,9 @@ const QUOTES: Quote[] = [
     "context": "Mum of a 2-year-old, Southall"
   },
   {
-    "_id": "testimonial-bero",
+    "_id": "testimonial-grandparent",
     "quote": "Our heartfelt thanks for all the wonderful activities that Sarah and Gabi arrange for us every week.\nI come to these sessions with my granddaughter, who is nearly two. She has made lots of friends, grown in confidence and enjoys trying the new experiences the group opens up for her.\nThis is a much-needed community group that brings children and families together for fun in a safe environment.",
     "highlight": "She has made lots of friends, grown in confidence and enjoys trying the new experiences the group opens up for her.",
-    "name": "Bero",
     "context": "Grandparent of a toddler"
   },
   {
@@ -106,7 +105,7 @@ const QUOTES: Quote[] = [
 
 // The homepage section shows these, in this order.
 const HOMEPAGE = [
-  "testimonial-bero",
+  "testimonial-grandparent",
   "testimonial-toddler-groups",
   "testimonial-feedback-2026-11-30",
   "testimonial-feedback-2026-11-27b",
