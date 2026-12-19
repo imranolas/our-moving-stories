@@ -77,6 +77,10 @@ export const pageType = defineType({
           name: "upcomingSessions",
           type: "upcomingSessionsSection",
         }),
+        defineArrayMember({
+          name: "testimonials",
+          type: "testimonialsSection",
+        }),
       ],
     }),
   ],

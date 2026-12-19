@@ -6,6 +6,9 @@ import { SITE, breadcrumb, eventNodes } from "../../lib/schema";
 import { toHTML } from "@portabletext/to-html";
 import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
+import QuoteMark from "../../components/QuoteMark.astro";
+import TestimonialsSection from "../../components/TestimonialsSection.astro";
+import { TESTIMONIAL_FIELDS, credit, pullLine, type Testimonial } from "../../lib/testimonials";
 import { keepCompounds } from "../../lib/text";
 import {
   EVENT_FIELDS,
@@ -27,8 +30,11 @@ import {
 
 const { slug } = Astro.params;
 
-const { data: event } = await loadQuery<Event>({
-  query: `*[_type == "event" && slug.current == $slug][0] { ${EVENT_FIELDS} }`,
+const { data: event } = await loadQuery<Event & { testimonials?: Testimonial[] }>({
+  query: `*[_type == "event" && slug.current == $slug][0] {
+    ${EVENT_FIELDS},
+    "testimonials": *[_type == "testimonial" && event._ref == ^._id] | order(_createdAt desc)[0...6]{ ${TESTIMONIAL_FIELDS} }
+  }`,
   params: { slug },
   preview: Astro.locals.preview,
 });
@@ -66,6 +72,10 @@ if (!info.some((i) => /cost|price/i.test(i.label))) info.splice(where ? 1 : 0, 0
 const description = event.description ? toHTML(event.description as any) : "";
 const summary = event.summary || "";
 const faqs = (event.faqs ?? []).filter((f) => f.question && f.answer);
+// Families' words: one line under the booking button, and all of them after the details.
+const testimonials = (event.testimonials ?? []).filter((t) => t?.quote);
+const pull = testimonials[0] ? { ...pullLine(testimonials[0]), credit: credit(testimonials[0]) } : undefined;
+const showAll = testimonials.length > 1 || (pull && !pull.whole);
 
 // Event markup only while the event has dates to come; past-only pages are noindex and get the breadcrumb alone.
 const pageUrl = new URL(Astro.url.pathname, SITE).href;
@@ -123,6 +133,25 @@ const schema = [
           <a href={cta.href} target="_blank" rel="noopener noreferrer" class="btn-primary">{cta.label}<Icon name="arrow-up-right" /></a>
           {directions && <a href={directions} target="_blank" rel="noopener noreferrer" class="btn-outline">Directions<Icon name="arrow-up-right" /></a>}
         </div>
+
+        {pull && (
+          <figure class="flex gap-4 mt-10 max-w-[30em]">
+            <QuoteMark class="w-9 shrink-0 self-start mt-1 text-coral -rotate-6" />
+            <div>
+              <blockquote class="text-lead font-bold text-pretty" set:html={keepCompounds(pull.text)} />
+              {(pull.credit || showAll) && (
+                <figcaption class="text-small mt-1.5 flex flex-wrap items-center gap-x-4">
+                  {pull.credit && <span class="text-ink/70">{pull.credit}</span>}
+                  {showAll && (
+                    <a href="#what-families-say" class="font-bold inline-flex items-center gap-[0.45em] min-h-11 text-ink underline decoration-2 decoration-coral underline-offset-4 hover:text-grape">
+                      {testimonials.length > 1 ? `Read all ${testimonials.length}` : "Read the full review"}<Icon name="arrow-right" class="rotate-90" />
+                    </a>
+                  )}
+                </figcaption>
+              )}
+            </div>
+          </figure>
+        )}
       </div>
 
       {imageSet && (
@@ -204,4 +233,15 @@ const schema = [
       </div>
     </div>
   </section>
+
+  {showAll && (
+    <TestimonialsSection
+      _type="testimonials"
+      id="what-families-say"
+      title="What families *say.*"
+      theme="cream"
+      items={testimonials}
+      showEvent={false}
+    />
+  )}
 </Layout>
