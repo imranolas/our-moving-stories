@@ -11,7 +11,7 @@ import Icon from "../../components/Icon.astro";
 const { slug } = Astro.params;
 
 const { data: person } = await loadQuery<SanityDocument>({
-  query: `*[_type == "person" && slug.current == $slug][0] { name, role, bio, excerpt, profile, qual, social }`,
+  query: `*[_type == "person" && slug.current == $slug][0] { name, role, bio, excerpt, seoDescription, profile, qual, social }`,
   params: { slug },
   preview: Astro.locals.preview,
 });
@@ -48,7 +48,7 @@ const schema = [
 
 <Layout
   title={person.name}
-  description={person.excerpt ? clip(person.excerpt) : undefined}
+  description={person.seoDescription?.trim() ? clip(person.seoDescription, 160) : person.excerpt ? clip(person.excerpt) : undefined}
   ogImage={person.profile ? urlFor(person.profile).width(1200).height(630).fit("crop").url() : undefined}
   schema={schema}
 >

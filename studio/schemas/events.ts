@@ -47,6 +47,16 @@ export const eventType = defineType({
     }),
 
     defineField({
+      name: "seoDescription",
+      type: "text",
+      rows: 3,
+      title: "Meta description",
+      description:
+        "Optional. The text search engines and link previews show under the title (about 120–155 characters). Leave empty to use the summary, or a line built from the dates and venue. Eventbrite never changes this.",
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
+    }),
+
+    defineField({
       name: "photo",
       type: "image",
       title: "Card photo",

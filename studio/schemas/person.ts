@@ -45,6 +45,15 @@ export const personType = defineType({
       validation: (Rule) => Rule.max(300),
     }),
     defineField({
+      name: "seoDescription",
+      type: "text",
+      rows: 3,
+      title: "Meta description",
+      description:
+        "Optional. The text search engines and link previews show for this profile page (about 120–155 characters). Leave empty to use the short bio.",
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
+    }),
+    defineField({
       name: "bio",
       title: "Full Bio",
       type: "portableText",

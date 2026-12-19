@@ -38,8 +38,17 @@ export const pageType = defineType({
       type: "text",
       title: "Meta Description",
       description:
-        "Short description for search engines and social sharing (recommended 120-160 characters).",
+        "The text search engines and link previews show under the title (about 120–155 characters). Leave empty to use the default in Site Settings.",
       rows: 3,
+      validation: (Rule) => Rule.max(160).warning("Search results cut descriptions off at about 155 characters."),
+    }),
+    defineField({
+      name: "ogImage",
+      type: "image",
+      title: "Share image",
+      description:
+        "Optional. Shown when a link to this page is shared (WhatsApp, Facebook, etc.), cropped to a wide 1200×630. Leave empty to use the hero image, or the default in Site Settings.",
+      options: { hotspot: true },
     }),
 
     defineField({

@@ -1,3 +1,4 @@
+import { stegaClean } from "@sanity/client/stega";
 import { loadQuery } from "../sanity/lib/load-query";
 import { EVENT_FIELDS, type Event } from "./schedule";
 
@@ -34,6 +35,11 @@ export function siteData(locals: App.Locals): Promise<SiteData> {
       return { settings: find("settings"), nav: find("nav"), footer: find("footer") };
     }),
   ));
+}
+
+/** The Instagram handle from Site Settings, without "@" (or stega, since it goes into links). */
+export function instagramHandle(settings: Record<string, any>): string {
+  return (stegaClean(settings.instagram) as string | undefined)?.trim().replace(/^@/, "") || "our.movingstories";
 }
 
 export function allEvents(locals: App.Locals): Promise<Event[]> {

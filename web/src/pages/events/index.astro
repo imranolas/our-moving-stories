@@ -1,5 +1,6 @@
 ---
-import { allEvents } from "../../lib/data";
+import { allEvents, instagramHandle, siteData } from "../../lib/data";
+import { DEFAULT_DESCRIPTIONS } from "../../lib/text";
 import Layout from "../../layouts/Layout.astro";
 import EventRow from "../../components/EventRow.astro";
 import { srcset } from "../../sanity/lib/urlFor";
@@ -7,11 +8,13 @@ import { breadcrumb } from "../../lib/schema";
 import { eventHref, ranLabel, splitEvents } from "../../lib/schedule";
 
 const { upcoming, past } = splitEvents(await allEvents(Astro.locals));
+const { settings } = await siteData(Astro.locals);
+const instagram = instagramHandle(settings);
 ---
 
 <Layout
   title="Free family events in Southall & Acton"
-  description="Free weekly sessions for under-5s and their grown-ups, story time and seasonal family events in Southall and Acton. See dates and venues, and book free on Eventbrite."
+  description={settings.eventsDescription || DEFAULT_DESCRIPTIONS.events}
   schema={[breadcrumb([{ name: "Home", path: "/" }, { name: "Events", path: "/events" }])]}
 >
   <section class="wrap pt-14 md:pt-20 pb-20 md:pb-24" x-data="{ tab: 'upcoming' }">
@@ -32,7 +35,7 @@ const { upcoming, past } = splitEvents(await allEvents(Astro.locals));
       {upcoming.length > 0 ? (
         upcoming.map((e, i) => <EventRow event={e} eager={i < 3} />)
       ) : (
-        <p class="py-8 text-body border-b-[1.5px] border-ink">No dates announced right now. Follow <a href="https://instagram.com/our.movingstories" target="_blank" rel="noopener noreferrer">@our.movingstories</a> for new sessions.</p>
+        <p class="py-8 text-body border-b-[1.5px] border-ink">No dates announced right now. Follow <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer">@{instagram}</a> for new sessions.</p>
       )}
     </div>
 

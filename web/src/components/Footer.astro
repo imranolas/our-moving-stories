@@ -2,7 +2,7 @@
 import { formatLink, type NavigationItem } from "../sanity/lib/links";
 import { imageSize, urlFor } from "../sanity/lib/urlFor";
 import { highlight } from "../lib/text";
-import type { SiteData } from "../lib/data";
+import { instagramHandle, type SiteData } from "../lib/data";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -16,7 +16,7 @@ const links = ((footer.items ?? []) as NavigationItem[])
 const funders: { name?: string; logo?: any }[] = footer.funders ?? [];
 
 const email = settings.email || "hello@ourmovingstories.com";
-const instagram = settings.instagram || "our.movingstories";
+const instagram = instagramHandle(settings);
 const heading = footer.contactHeading || "Bring movement to your *community.*";
 const text =
   footer.contactText ||

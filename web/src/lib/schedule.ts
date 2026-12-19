@@ -30,6 +30,8 @@ export type Event = {
   price?: number;
   audience?: string;
   summary?: string;
+  /** Editor's meta description; overrides the one built from the summary or the event's data. */
+  seoDescription?: string;
   poster?: any;
   photo?: any;
   venue?: Venue;
@@ -182,12 +184,13 @@ export function formatAddress(v?: Venue): string {
 }
 
 /**
- * Meta description for an event page: the editor's summary, or one built from the event's own data,
+ * Meta description for an event page: the editor's meta description or summary, or one built from the event's own data,
  * e.g. "Story Space: free, every Thursday, 3:30–5 PM at Open Havelock, Southall. Ages 2–6. Book on Eventbrite."
  */
 export function metaDescription(event: Event): string {
   // Meta tags never carry stega (draft mode), and the string work below would corrupt it anyway.
   const e = stegaClean(event);
+  if (e.seoDescription?.trim()) return clip(e.seoDescription, 160);
   if (e.summary?.trim()) return clip(e.summary);
   const repeat = repeatLabel(e);
   const range = rangeLabel(e);
@@ -246,7 +249,7 @@ export function splitEvents(events: Event[], today = todayISO()) {
 
 /** GROQ projection shared by every event query. */
 export const EVENT_FIELDS = `
-  _id, name, slug, link, price, audience, summary, info, description, faqs, sessions,
+  _id, name, slug, link, price, audience, summary, seoDescription, info, description, faqs, sessions,
   poster, photo,
   venue->{ name, address, googleMapsLink }
 `;

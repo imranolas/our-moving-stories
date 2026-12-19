@@ -1,5 +1,5 @@
 ---
-import { allEvents } from "../lib/data";
+import { allEvents, instagramHandle, siteData } from "../lib/data";
 import { highlight } from "../lib/text";
 import EventRow from "./EventRow.astro";
 import Icon from "./Icon.astro";
@@ -24,6 +24,7 @@ const {
 } = Astro.props;
 
 const { upcoming } = splitEvents(await allEvents(Astro.locals));
+const instagram = instagramHandle((await siteData(Astro.locals)).settings);
 
 // The homepage list is dated sessions, not events: every session in the next two weeks, soonest first, each
 // with its own date, time and booking link (a weekly series appears once per week). If those two weeks are
@@ -72,7 +73,7 @@ const later = upcoming.filter((e) => !listed.has(e._id ?? e.name)).length;
       rows.map((r, i) => <EventRow event={r.event} session={r.session} when={when(r.session.date)} eager={i < 2} />)
     ) : (
       <p class="py-8 text-body border-b-[1.5px] border-ink">
-        No dates announced right now. Follow <a href="https://instagram.com/our.movingstories" target="_blank" rel="noopener noreferrer">@our.movingstories</a> or join the newsletter for new sessions.
+        No dates announced right now. Follow <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer">@{instagram}</a> or join the newsletter for new sessions.
       </p>
     )}
   </div>

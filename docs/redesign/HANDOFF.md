@@ -283,6 +283,16 @@ rather than "*Movement & Arts.*", which keeps the coral word at full size.
   `settings.instagram` (the handle) stays for the footer link and the organisation's `sameAs`.
 - `footer`: `contactEyebrow`, `contactHeading`, `contactText`, `newsletterHeading`, `newsletterText`,
   `partnersLine`.
+- Meta descriptions: `page.description` (as before), `event.seoDescription` (Sanity-owned, so the sync
+  leaves it; falls back to the summary, then a built line), `person.seoDescription` (falls back to the
+  short bio), and `settings.description` / `eventsDescription` / `sessionsDescription` for the site
+  default, /events and /sessions. Empty settings fields fall back to `DEFAULT_DESCRIPTIONS` in
+  `web/src/lib/text.ts`.
+- Share images (og:image): `page.ogImage`, else the page's hero image, else `settings.ogImage`, else
+  `/img/og-default.jpg`; all cropped to 1200×630 by `shareImage` (`web/src/sanity/lib/urlFor.ts`).
+  Events and people use their own photos.
+- `settings.instagram` now drives every Instagram link (`instagramHandle` in `web/src/lib/data.ts`).
+  `settings.url` and `settings.gaId` are hidden in Studio (unused; their data stays).
 
 ## Gotchas
 

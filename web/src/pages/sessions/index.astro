@@ -1,11 +1,13 @@
 ---
-import { allEvents } from "../../lib/data";
+import { allEvents, siteData } from "../../lib/data";
+import { DEFAULT_DESCRIPTIONS } from "../../lib/text";
 import { stegaClean } from "@sanity/client/stega";
 import Layout from "../../layouts/Layout.astro";
 import { breadcrumb } from "../../lib/schema";
 import { eventHref, parseDate, timeRange, todayISO } from "../../lib/schedule";
 
 const today = todayISO();
+const { settings } = await siteData(Astro.locals);
 
 const rows = (await allEvents(Astro.locals))
   .flatMap((e) =>
@@ -35,7 +37,7 @@ const yearLabel = (s: string) => parseDate(s).getFullYear();
 
 <Layout
   title="Session timetable"
-  description="Dates, times and venues for every free Our Moving Stories session in Southall and Acton. Filter by event, venue or date, then book free on Eventbrite."
+  description={settings.sessionsDescription || DEFAULT_DESCRIPTIONS.sessions}
   schema={[breadcrumb([{ name: "Home", path: "/" }, { name: "Sessions", path: "/sessions" }])]}
 >
   <section

@@ -16,6 +16,11 @@ export function srcset(source: Parameters<typeof builder.image>[0], ratio: numbe
   return { src: url(widths[widths.length - 1]), srcset: widths.map((w) => `${url(w)} ${w}w`).join(", ") };
 }
 
+/** 1200×630 crop (around the hotspot) for og:image and twitter:image. */
+export function shareImage(source: Parameters<typeof builder.image>[0]) {
+  return urlFor(source).width(1200).height(630).fit("crop").url();
+}
+
 /** Pixel size of a Sanity image from its asset id ("image-<hash>-600x400-png"), or undefined. */
 export function imageSize(source: { asset?: { _ref?: string; _id?: string } } | undefined) {
   const m = /-(\d+)x(\d+)-/.exec(source?.asset?._ref ?? source?.asset?._id ?? "");

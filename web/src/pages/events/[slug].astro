@@ -1,5 +1,6 @@
 ---
 import { loadQuery } from "../../sanity/lib/load-query";
+import { instagramHandle, siteData } from "../../lib/data";
 import { urlFor, srcset } from "../../sanity/lib/urlFor";
 import { SITE, breadcrumb, eventNodes } from "../../lib/schema";
 import { toHTML } from "@portabletext/to-html";
@@ -56,7 +57,7 @@ const directions = mapLink(event.venue);
 const isInstagram = !!event.link && /instagram\.com/.test(event.link);
 const cta = next && event.link
   ? { href: event.link, label: isInstagram ? "Details on Instagram" : /eventbrite/.test(event.link) ? "Book free on Eventbrite" : "Book your place" }
-  : { href: "https://instagram.com/our.movingstories", label: "Follow for new dates" };
+  : { href: `https://instagram.com/${instagramHandle((await siteData(Astro.locals)).settings)}`, label: "Follow for new dates" };
 const info = [
   ...(where ? [{ label: "Where", value: where }] : []),
   ...((event.info ?? []).filter((i) => i.label && i.value) as { label: string; value: string }[]),
