@@ -3,6 +3,7 @@ import { loadQuery } from "../sanity/lib/load-query";
 import Layout from "../layouts/Layout.astro";
 import Block from "../components/Block.astro";
 import { allEvents } from "../lib/data";
+import { shareImage } from "../sanity/lib/urlFor";
 import { breadcrumb } from "../lib/schema";
 
 const { params } = Astro;
@@ -41,12 +42,15 @@ if (!page) {
 }
 
 const blocks: any[] = page.pageBuilder ?? [];
-const heroImage = blocks.find((b) => b._type === "hero")?.image?.asset?.url;
+const heroImage = blocks.find((b) => b._type === "hero")?.image;
+// Link previews: the page's share image, else its hero image; Layout falls back to Site Settings' default.
+const ogSource = page.ogImage?.asset ? page.ogImage : heroImage?.asset ? heroImage : undefined;
+const ogImage = ogSource ? shareImage(ogSource) : undefined;
 // Pages without a hero (e.g. Testimonials) would otherwise have no <h1>: promote the first text heading.
 const h1Index = blocks.some((b) => b._type === "hero") ? -1 : blocks.findIndex((b) => b._type === "textSection" && b.heading);
 const schema = params.slug ? [breadcrumb([{ name: "Home", path: "/" }, { name: page.title, path: `/${params.slug}` }])] : [];
 ---
 
-<Layout title={page.title} fullTitle={page.seoTitle} description={page.description} ogImage={heroImage} schema={schema}>
+<Layout title={page.title} fullTitle={page.seoTitle} description={page.description} ogImage={ogImage} schema={schema}>
   {blocks.map((block, i) => <Block {...block} headingLevel={i === h1Index ? 1 : 2} />)}
 </Layout>

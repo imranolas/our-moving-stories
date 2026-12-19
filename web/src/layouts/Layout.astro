@@ -7,6 +7,7 @@ import { stegaClean } from "@sanity/client/stega";
 import SanityVisualEditing from "../components/SanityVisualEditing";
 import { siteData } from "../lib/data";
 import { DEFAULT_DESCRIPTIONS } from "../lib/text";
+import { shareImage } from "../sanity/lib/urlFor";
 import { SITE, ldJson, organizationNode, websiteNode, type Json } from "../lib/schema";
 
 interface Props {
@@ -34,14 +35,15 @@ const canonicalUrl = new URL(Astro.url.pathname.replace(/(.)\/+$/, "$1"), SITE);
 const fullTitle =
   fullTitleOverride?.trim() ||
   (title && title !== "Our Moving Stories" ? `${title} · Our Moving Stories` : "Our Moving Stories");
-// 1200×630 crop of the hero poster, used wherever a page has no image of its own.
-const ogImageUrl = new URL(ogImage || "/img/og-default.jpg", SITE).href;
 
 // Settings, nav and footer: one query, started by the middleware before the page rendered.
 const site = await siteData(Astro.locals);
 // The page's own description, else Site Settings' default, else the built-in one.
 const description =
   stegaClean(props.description)?.trim() || stegaClean(site.settings.description)?.trim() || DEFAULT_DESCRIPTIONS.site;
+// Link previews: the page's image, else Site Settings' default share image, else a 1200×630 crop of the hero poster.
+const defaultOgImage = site.settings.ogImage?.asset ? shareImage(site.settings.ogImage) : "/img/og-default.jpg";
+const ogImageUrl = new URL(ogImage || defaultOgImage, SITE).href;
 const graph = { "@context": "https://schema.org", "@graph": [organizationNode(site.settings), websiteNode(), ...(props.schema ?? [])] };
 
 // Cloudflare Web Analytics (no cookies, so no consent banner). Set the site token from the dashboard in the

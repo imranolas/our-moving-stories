@@ -288,6 +288,11 @@ rather than "*Movement & Arts.*", which keeps the coral word at full size.
   short bio), and `settings.description` / `eventsDescription` / `sessionsDescription` for the site
   default, /events and /sessions. Empty settings fields fall back to `DEFAULT_DESCRIPTIONS` in
   `web/src/lib/text.ts`.
+- Share images (og:image): `page.ogImage`, else the page's hero image, else `settings.ogImage`, else
+  `/img/og-default.jpg`; all cropped to 1200×630 by `shareImage` (`web/src/sanity/lib/urlFor.ts`).
+  Events and people use their own photos.
+- `settings.instagram` now drives every Instagram link (`instagramHandle` in `web/src/lib/data.ts`).
+  `settings.url` and `settings.gaId` are hidden in Studio (unused; their data stays).
 
 ## Gotchas
 

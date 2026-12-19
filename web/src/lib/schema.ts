@@ -1,5 +1,6 @@
 import { stegaClean } from "@sanity/client/stega";
 import type { Event, Session, Venue } from "./schedule";
+import { instagramHandle } from "./data";
 
 /**
  * schema.org JSON-LD. Layout.astro puts the organisation and website on every page in one @graph; pages add
@@ -35,7 +36,7 @@ export const isoLocal = (date: string, time: string) => `${date}T${hhmm(time)}:0
 export function organizationNode(settings: Record<string, any> = {}): Json {
   const s = stegaClean(settings);
   const email = s.email || "hello@ourmovingstories.com";
-  const instagram = s.instagram || "our.movingstories";
+  const instagram = instagramHandle(s);
   return {
     "@type": "NGO",
     "@id": ORG_ID,

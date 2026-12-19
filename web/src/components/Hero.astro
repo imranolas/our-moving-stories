@@ -1,6 +1,6 @@
 ---
 import { urlFor } from "../sanity/lib/urlFor";
-import { allEvents } from "../lib/data";
+import { allEvents, instagramHandle, siteData } from "../lib/data";
 import { highlight, keepCompounds, splitHighlight } from "../lib/text";
 import { stegaClean } from "@sanity/client/stega";
 import { bookingLink, eventHref, fmtShort, nextSession, splitEvents, timeRange } from "../lib/schedule";
@@ -44,6 +44,7 @@ const {
   showNextUp = true,
 } = Astro.props;
 
+const instagram = instagramHandle((await siteData(Astro.locals)).settings);
 const isHome = Astro.url.pathname === "/";
 const uploadedVideo = video?.asset?.url;
 // The homepage falls back to the montage bundled with the site.
@@ -170,7 +171,7 @@ const SWASH = "M203.449 626.485C203.449 626.485 222.534 651.302 222.534 651.302C
       {/* It leads to the list, not to a booking, so it says "find". */}
       {firstSession && <a href="/#whats-on" class="btn-coral self-start mt-7">Find a free session<Icon name="arrow-right" /></a>}
       <div class="flex justify-between items-center gap-3 flex-wrap mt-[22px]">
-        <a href="https://instagram.com/our.movingstories" target="_blank" rel="noopener noreferrer" class="label inline-flex items-center gap-[0.5em] py-3 text-cream hover:text-coral-soft">@our.movingstories<Icon name="arrow-up-right" /></a>
+        <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer" class="label inline-flex items-center gap-[0.5em] py-3 text-cream hover:text-coral-soft">@{instagram}<Icon name="arrow-up-right" /></a>
         {useVideo && (
           <button type="button" data-hero-toggle data-preview-keep class="label inline-flex items-center gap-[0.6em] min-h-11 bg-transparent text-cream px-3.5 py-2 border-2 border-cream hover:bg-cream hover:text-ink" aria-label="Pause the video">
             <span data-when="playing" class="inline-flex items-center gap-[0.6em]"><Icon name="pause" />Pause</span>

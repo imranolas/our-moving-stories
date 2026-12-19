@@ -1,5 +1,5 @@
 ---
-import { allEvents, siteData } from "../../lib/data";
+import { allEvents, instagramHandle, siteData } from "../../lib/data";
 import { DEFAULT_DESCRIPTIONS } from "../../lib/text";
 import Layout from "../../layouts/Layout.astro";
 import EventRow from "../../components/EventRow.astro";
@@ -9,6 +9,7 @@ import { eventHref, ranLabel, splitEvents } from "../../lib/schedule";
 
 const { upcoming, past } = splitEvents(await allEvents(Astro.locals));
 const { settings } = await siteData(Astro.locals);
+const instagram = instagramHandle(settings);
 ---
 
 <Layout
@@ -34,7 +35,7 @@ const { settings } = await siteData(Astro.locals);
       {upcoming.length > 0 ? (
         upcoming.map((e, i) => <EventRow event={e} eager={i < 3} />)
       ) : (
-        <p class="py-8 text-body border-b-[1.5px] border-ink">No dates announced right now. Follow <a href="https://instagram.com/our.movingstories" target="_blank" rel="noopener noreferrer">@our.movingstories</a> for new sessions.</p>
+        <p class="py-8 text-body border-b-[1.5px] border-ink">No dates announced right now. Follow <a href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer">@{instagram}</a> for new sessions.</p>
       )}
     </div>
 
