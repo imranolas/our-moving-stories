@@ -1,0 +1,14 @@
+---
+/**
+ * The opening quote mark as a cut-out: two blocks with rising tails, cut to match Big Shoulders at 900.
+ * Decoration (like the leaves), so it may tilt; the fonts' own curly quotes are too thin at this size.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 46 34" aria-hidden="true" focusable="false" fill="currentColor" class:list={["block", className]}>
+  <path d="M1 33V17.5L10.5 1h8l-5.5 14.5H19V33zM26 33V17.5L35.5 1h8L38 15.5h6V33z" />
+</svg>

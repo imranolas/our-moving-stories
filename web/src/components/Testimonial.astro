@@ -1,0 +1,113 @@
+---
+import Icon from "./Icon.astro";
+import QuoteMark from "./QuoteMark.astro";
+import { stegaClean } from "@sanity/client/stega";
+import { keepCompounds } from "../lib/text";
+import { paragraphs, type Testimonial } from "../lib/testimonials";
+
+interface Props {
+  item: Testimonial;
+  /** The section's ground: the quote mark is backed with it so it cuts the rule. */
+  ground: "cream" | "grape" | "ink";
+  /** Link to the event the quote is about (off on that event's own page). */
+  showEvent?: boolean;
+}
+
+const { item, ground, showEvent = true } = Astro.props;
+const paras = paragraphs(item.quote);
+const highlight = item.highlight?.trim() ? item.highlight : "";
+// In the full review, the highlighted sentence is set in bold where it occurs, so it reads as the source of
+// the line above rather than a repeat.
+const marked = stegaClean(highlight).trim().replace(/[.…]+$/, "");
+const split = (p: string) => {
+  const i = marked ? p.indexOf(marked) : -1;
+  return i < 0 ? [p, "", ""] : [p.slice(0, i), p.slice(i, i + marked.length), p.slice(i + marked.length)];
+};
+// A short quote reads as a highlight on its own; a long one without a highlight is shown whole, in body.
+const short = !highlight && paras.join(" ").length <= 240;
+const isEventbrite = stegaClean(item.source) === "eventbrite";
+const eventSlug = stegaClean(item.event?.slug?.current);
+
+const dark = ground !== "cream";
+const c = dark
+  ? {
+      bg: ground === "grape" ? "bg-grape" : "bg-ink",
+      rule: "border-cream",
+      lead: "text-cream",
+      body: "text-lilac",
+      name: "text-cream",
+      meta: "text-lilac",
+      // Coral for small text: coral-light on grape, coral-soft on ink (DESIGN.md, Colors).
+      link: ground === "grape" ? "text-cream decoration-coral hover:text-coral-light" : "text-cream decoration-coral hover:text-coral-soft",
+      toggle: ground === "grape" ? "text-cream hover:text-coral-light" : "text-cream hover:text-coral-soft",
+      tag: "text-cream hover:bg-cream hover:text-grape hover:border-cream",
+    }
+  : {
+      bg: "bg-cream",
+      rule: "border-ink",
+      lead: "text-ink",
+      body: "text-ink",
+      name: "text-grape",
+      meta: "text-ink/70",
+      link: "text-ink decoration-coral hover:text-grape",
+      toggle: "text-ink hover:text-grape",
+      tag: "text-ink hover:bg-ink hover:text-cream hover:border-ink",
+    };
+---
+
+<figure class:list={["relative border-t-[3px] pt-12", c.rule]}>
+  <span class:list={["absolute top-0 left-0 -translate-y-[58%] pr-3", c.bg]} aria-hidden="true">
+    <QuoteMark class="w-[52px] sm:w-[60px] text-coral -rotate-6" />
+  </span>
+
+  <blockquote>
+    {highlight ? (
+      <>
+        <p class:list={["text-lead font-bold text-pretty", c.lead]} set:html={keepCompounds(highlight)} />
+        <details class="group/more mt-3">
+          <summary class:list={["label inline-flex items-center gap-[0.6em] min-h-11 py-3 cursor-pointer list-none transition-colors duration-150 [&::-webkit-details-marker]:hidden", c.toggle]}>
+            <span class="group-open/more:hidden">Read the full review</span>
+            <span class="hidden group-open/more:inline">Show less</span>
+            <Icon name="arrow-right" class="rotate-90 group-open/more:-rotate-90 transition-transform duration-200 motion-reduce:transition-none" />
+          </summary>
+          <div class:list={["mt-2 text-body text-pretty max-w-[34em] [&>p+p]:mt-3", c.body]}>
+            {paras.map((p) => {
+              const [before, match, after] = split(p);
+              return <p>{before}{match && <strong class:list={["font-bold", c.lead]}>{match}</strong>}{after}</p>;
+            })}
+          </div>
+        </details>
+      </>
+    ) : (
+      <div class:list={["text-pretty max-w-[34em] [&>p+p]:mt-3", short ? ["text-lead font-bold", c.lead] : ["text-body", c.body]]}>
+        {paras.map((p) => <p>{p}</p>)}
+      </div>
+    )}
+  </blockquote>
+
+  <figcaption class="mt-7">
+    {item.name && <div class:list={["display text-item", c.name]}>{item.name}</div>}
+    {item.context && <div class:list={["text-small", item.name ? "mt-1.5" : "", c.meta]} set:html={keepCompounds(item.context)} />}
+    {(isEventbrite || (showEvent && eventSlug)) && (
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3">
+        {isEventbrite &&
+          (item.sourceUrl ? (
+            <a
+              href={stegaClean(item.sourceUrl)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={["tag relative inline-flex items-center gap-[0.45em] no-underline transition-colors duration-150 after:absolute after:-inset-y-[9px] after:inset-x-0", c.tag]}
+            >Eventbrite review<Icon name="arrow-up-right" /></a>
+          ) : (
+            <span class:list={["tag", c.lead]}>Eventbrite review</span>
+          ))}
+        {showEvent && eventSlug && item.event?.name && (
+          <a
+            href={`/events/${eventSlug}`}
+            class:list={["text-small font-bold inline-flex items-center gap-[0.45em] min-h-11 underline decoration-2 underline-offset-4", c.link]}
+          >{item.event.name}<Icon name="arrow-right" /></a>
+        )}
+      </div>
+    )}
+  </figcaption>
+</figure>

@@ -264,6 +264,10 @@ rather than "*Movement & Arts.*", which keeps the coral word at full size.
   "Apr – Sept 2026"), not "last held".
 - `components/UpcomingSessionsSection.astro`, `PeopleSection.astro`,
   `Footer.astro` (dark contact block, Beehiiv iframe in the newsletter card, funder logos, legal line).
+- `components/TestimonialsSection.astro` + `Testimonial.astro` + `QuoteMark.astro`: parents' quotes on
+  cream/purple/dark. A quote with a highlight shows that line large, with the full text behind "Read the
+  full review"; `lib/testimonials.ts` has the GROQ fields, the pull line and the credit. Event pages show
+  a pull quote under the booking buttons and a "What families say" section for quotes linked to them.
 - `components/Block.astro` maps page-builder blocks to components and skips types it doesn't know.
 - Pages: `[...slug].astro` (Sanity pages), `events/index.astro`, `events/[slug].astro`,
   `sessions/index.astro` (Alpine filters), `people/[slug].astro`, `404.astro`.
@@ -293,6 +297,11 @@ rather than "*Movement & Arts.*", which keeps the coral word at full size.
   Events and people use their own photos.
 - `settings.instagram` now drives every Instagram link (`instagramHandle` in `web/src/lib/data.ts`).
   `settings.url` and `settings.gaId` are hidden in Studio (unused; their data stays).
+- `testimonial` (document): `quote`, `highlight` (the line shown large; must be words from the quote),
+  optional `name` and `context` ("Who they are"), `source` (direct/eventbrite) + `sourceUrl`, and
+  `event`. Linking an event puts the quote on that event's page. `testimonialsSection` (page builder):
+  `title`, `intro`, `testimonials[]` (up to 6; empty shows the newest four), `theme`.
+  `studio/scripts/seed-testimonials.ts` creates the first eleven and the homepage section.
 
 ## Gotchas
 

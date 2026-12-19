@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import Block from "../components/Block.astro";
 import { allEvents } from "../lib/data";
 import { shareImage } from "../sanity/lib/urlFor";
+import { TESTIMONIAL_FIELDS } from "../lib/testimonials";
 import { breadcrumb } from "../lib/schema";
 
 const { params } = Astro;
@@ -26,6 +27,13 @@ const { data: page } = await loadQuery<any>({
       _type == "people" => {
         ...,
         people[]->
+      },
+      _type == "testimonials" => {
+        ...,
+        "items": select(
+          count(testimonials) > 0 => testimonials[]->{ ${TESTIMONIAL_FIELDS} },
+          *[_type == "testimonial"] | order(_createdAt desc)[0...4]{ ${TESTIMONIAL_FIELDS} }
+        )
       }
     }
   }`,

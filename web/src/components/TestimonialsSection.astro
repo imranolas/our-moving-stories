@@ -1,0 +1,57 @@
+---
+import Testimonial from "./Testimonial.astro";
+import { highlight } from "../lib/text";
+import type { Testimonial as Item } from "../lib/testimonials";
+
+export type Props = {
+  _type: "testimonials";
+  _key?: string;
+  title?: string;
+  intro?: string;
+  theme?: "cream" | "purple" | "dark";
+  /** Resolved by the page query: the picked quotes, or the newest four. */
+  items?: Item[] | null;
+  /** In-page anchor (the event page links its pull quote here). */
+  id?: string;
+  /** Hide each quote's event link (on that event's own page). */
+  showEvent?: boolean;
+  headingLevel?: 1 | 2;
+};
+
+const { title = "In their *own words.*", intro, theme = "dark", id, showEvent = true, headingLevel = 2 } = Astro.props;
+const items = (Astro.props.items ?? []).filter((t) => t?.quote);
+const Heading = headingLevel === 1 ? "h1" : "h2";
+
+const themes = {
+  cream: { section: "bg-cream text-ink", ground: "cream", heading: "text-grape", muted: "" },
+  purple: { section: "bg-grape text-cream on-dark", ground: "grape", heading: "text-cream", muted: "text-lilac" },
+  dark: { section: "bg-ink text-cream on-dark", ground: "ink", heading: "text-cream", muted: "text-lilac" },
+} as const;
+const t = themes[theme] ?? themes.dark;
+// Columns follow the count: one quote keeps a reading measure, four sit two by two rather than three and one.
+const cols =
+  items.length === 1
+    ? "max-w-[44em]"
+    : items.length === 2 || items.length === 4
+      ? "md:grid-cols-2"
+      : "md:grid-cols-2 lg:grid-cols-3";
+---
+
+{items.length > 0 && (
+  <section id={id} class={t.section}>
+    <div class="wrap py-20 md:py-24">
+      <div class="flex items-end justify-between gap-x-6 gap-y-5 flex-wrap mb-16 md:mb-[72px]">
+        <Heading class:list={["display", headingLevel === 1 ? "text-title" : "text-heading", t.heading]} set:html={highlight(title)} />
+        {intro && <p class:list={["text-body max-w-[22em] text-pretty", t.muted]}>{intro}</p>}
+      </div>
+
+      <ul class:list={["grid gap-x-12 lg:gap-x-16 gap-y-[72px]", cols]}>
+        {items.map((item) => (
+          <li>
+            <Testimonial item={item} ground={t.ground} showEvent={showEvent} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -9,6 +9,9 @@ import PeopleSection, {
 import EventsSection, {
   type Props as EventsSectionProps,
 } from "./EventsSection.astro";
+import TestimonialsSection, {
+  type Props as TestimonialsSectionProps,
+} from "./TestimonialsSection.astro";
 import UpcomingSessionsSection, {
   type Props as UpcomingSessionsSectionProps,
 } from "./UpcomingSessionsSection.astro";
@@ -18,7 +21,8 @@ type Props =
   | TextSectionProps
   | PeopleSectionProps
   | EventsSectionProps
-  | UpcomingSessionsSectionProps;
+  | UpcomingSessionsSectionProps
+  | TestimonialsSectionProps;
 
 const typeMap: Record<string, any> = {
   hero: Hero,
@@ -26,6 +30,7 @@ const typeMap: Record<string, any> = {
   people: PeopleSection,
   events: EventsSection,
   upcomingSessions: UpcomingSessionsSection,
+  testimonials: TestimonialsSection,
 };
 
 // Block types the site doesn't render (such as the old "instagram" block) are skipped.
